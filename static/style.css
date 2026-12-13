@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
+header { background: #2563eb; color: #fff; padding: 24px 16px; text-align: center; }
+header h1 { margin: 0 0 6px; font-size: 28px; }
+header p { margin: 0; opacity: .9; }
+main { max-width: 1000px; margin: 20px auto; padding: 0 16px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.card span { display: block; color: #666; font-size: 13px; }
+.card strong { font-size: 24px; }
+.panel { background: #fff; border-radius: 10px; padding: 18px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.panel h2 { margin-top: 0; font-size: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.form label { display: block; margin-bottom: 10px; font-size: 14px; }
+.form input, .form select, .inline-form input, .inline-form select {
+  width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px;
+}
+button { background: #2563eb; color: #fff; border: 0; padding: 9px 16px; border-radius: 6px; cursor: pointer; }
+button:hover { background: #1d4ed8; }
+button.danger { background: #dc2626; }
+.btn-secondary { display: inline-block; margin-left: 8px; color: #2563eb; text-decoration: none; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 9px 8px; border-bottom: 1px solid #eee; text-align: left; font-size: 14px; }
+th { color: #555; }
+.actions { white-space: nowrap; }
+.actions form { display: inline; }
+.actions details { display: inline-block; }
+.actions summary { cursor: pointer; color: #2563eb; display: inline; margin-right: 8px; }
+.inline-form { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.inline-form input, .inline-form select { width: auto; }
+.bar-row { display: grid; grid-template-columns: 150px 1fr 160px; gap: 10px; align-items: center; margin: 8px 0; font-size: 14px; }
+.bar-track { background: #e5e7eb; border-radius: 6px; height: 14px; overflow: hidden; }
+.bar-fill { background: #2563eb; height: 100%; }
+footer { text-align: center; color: #777; padding: 16px; font-size: 13px; }
+@media (max-width: 600px) { .bar-row { grid-template-columns: 1fr; } }

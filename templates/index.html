@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Expense Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>Personal Expense Tracker</h1>
+  <p>Track daily expenses &bull; monthly summary &bull; category-wise spending</p>
+</header>
+
+<main>
+  <!-- Summary cards -->
+  <section class="cards">
+    <div class="card"><span>This Month</span><strong>₹{{ "%.2f"|format(summary.month_total) }}</strong></div>
+    <div class="card"><span>Total (All Time)</span><strong>₹{{ "%.2f"|format(summary.total_all) }}</strong></div>
+    <div class="card"><span>Expenses This Month</span><strong>{{ summary.month_count }}</strong></div>
+  </section>
+
+  <!-- Category-wise monthly summary -->
+  <section class="panel">
+    <h2>Monthly Summary — {{ month }}</h2>
+    {% if summary.by_category %}
+      {% for c in summary.by_category %}
+      <div class="bar-row">
+        <span class="bar-label">{{ c.category }} ({{ c.count }})</span>
+        <div class="bar-track"><div class="bar-fill" style="width: {{ c.percent }}%"></div></div>
+        <span class="bar-value">₹{{ "%.2f"|format(c.total) }} &middot; {{ c.percent }}%</span>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p>No expenses this month yet.</p>
+    {% endif %}
+  </section>
+
+  <div class="grid">
+    <!-- Add expense -->
+    <section class="panel">
+      <h2>Add Expense</h2>
+      <form method="post" action="{{ url_for('add') }}" class="form">
+        <label>Amount (₹)<input type="number" name="amount" step="0.01" min="0.01" required placeholder="e.g. 150"></label>
+        <label>Category
+          <select name="category" required>
+            {% for cat in categories %}<option value="{{ cat }}">{{ cat }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Date<input type="date" name="date" value="{{ today }}" required></label>
+        <label>Description<input type="text" name="description" placeholder="e.g. Lunch, bus fare..."></label>
+        <button type="submit">Add Expense</button>
+      </form>
+    </section>
+
+    <!-- Filter -->
+    <section class="panel">
+      <h2>Filter</h2>
+      <form method="get" action="{{ url_for('index') }}" class="form">
+        <label>Month<input type="month" name="month" value="{{ month }}"></label>
+        <label>Category
+          <select name="category">
+            <option value="">All</option>
+            {% for cat in categories %}<option value="{{ cat }}" {% if cat == category %}selected{% endif %}>{{ cat }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Search<input type="text" name="search" value="{{ search }}" placeholder="description..."></label>
+        <button type="submit">Apply</button>
+        <a class="btn-secondary" href="{{ url_for('index') }}">Clear</a>
+      </form>
+    </section>
+  </div>
+
+  <!-- Expense list -->
+  <section class="panel">
+    <h2>Expenses</h2>
+    {% if expenses %}
+    <table>
+      <thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th>Action</th></tr></thead>
+      <tbody>
+      {% for e in expenses %}
+        <tr>
+          <td>{{ e.date }}</td><td>{{ e.category }}</td><td>{{ e.description }}</td>
+          <td>₹{{ "%.2f"|format(e.amount) }}</td>
+          <td class="actions">
+            <details>
+              <summary>Edit</summary>
+              <form method="post" action="{{ url_for('edit', expense_id=e.id) }}" class="inline-form">
+                <input type="number" name="amount" step="0.01" min="0.01" value="{{ e.amount }}" required>
+                <select name="category">{% for cat in categories %}<option value="{{ cat }}" {% if cat == e.category %}selected{% endif %}>{{ cat }}</option>{% endfor %}</select>
+                <input type="date" name="date" value="{{ e.date }}" required>
+                <input type="text" name="description" value="{{ e.description }}">
+                <button type="submit">Save</button>
+              </form>
+            </details>
+            <form method="post" action="{{ url_for('delete', expense_id=e.id) }}" onsubmit="return confirm('Delete this expense?')">
+              <button type="submit" class="danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p>No expenses found. Add your first expense above.</p>
+    {% endif %}
+  </section>
+</main>
+<footer>Python + SQLite + HTML/CSS &middot; <a href="{{ url_for('api_expenses', month=month) }}">JSON API</a></footer>
+</body>
+</html>
