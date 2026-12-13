@@ -60,6 +60,4 @@ requirements.txt
 run.bat / run.sh   venv setup + run
 ```
 
-## Interview line
 
-> "I developed a Personal Expense Tracker using Python, SQLite, HTML, and CSS. It helps users record their daily expenses. I implemented expense categorization and monthly expense tracking. SQLite is used to store transaction records, and the application generates expense summaries."

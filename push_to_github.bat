@@ -21,7 +21,12 @@ echo.
 if not exist README.md echo # personal_expense_tracker >> README.md
 git init
 git add .
-git commit -m "first commit"
+git rev-parse --verify HEAD >nul 2>&1
+if %errorlevel%==0 (
+    git commit -m "Update README"
+) else (
+    git commit -m "first commit"
+)
 git branch -M main
 git remote add origin https://github.com/jeevatharaniasbca/personal_expense_tracker.git || git remote set-url origin https://github.com/jeevatharaniasbca/personal_expense_tracker.git
 git remote -v
